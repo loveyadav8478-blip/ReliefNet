@@ -8,8 +8,9 @@ Two applications in one repository:
 
 | Path | Stack | Role |
 | --- | --- | --- |
-| `.` (root) | Java 17, Spring Boot, Spring Security, JPA, PostgreSQL | REST API, auth, matching, AI triage |
+| `backend/` | Java 17, Spring Boot, Spring Security, JPA, PostgreSQL | REST API, auth, matching, AI triage |
 | `frontend/` | React 19, TypeScript, Vite, Leaflet | Web client for every role |
+| `docker-compose.yml` | Docker Compose | Runs the backend and PostgreSQL services |
 
 ---
 
@@ -511,7 +512,11 @@ deployed instance.
 ### Backend
 
 ```bash
+# From the repository root
 cp .env.example .env          # fill in DB_*, JWT_SECRET, COORDINATOR_INVITE_CODE
+
+# Run the backend
+cd backend
 mvn spring-boot:run           # http://localhost:8081
 ```
 
@@ -594,8 +599,8 @@ nginx needs `client_max_body_size 32m` for photo uploads and must serve `config.
 `Cache-Control: no-store` so URL changes take effect immediately. HTTPS is required for
 the browser geolocation button; issue certificates with certbot.
 
-The backend image excludes `frontend/` (see `.dockerignore`); the SPA is built separately
-and served as static files.
+The backend image uses `backend/.dockerignore` to exclude build output, secrets and
+unnecessary files. The SPA is built separately and served as static files.
 
 ## Security model
 

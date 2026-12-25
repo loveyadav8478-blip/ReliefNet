@@ -1,0 +1,18 @@
+# Maven build output
+target/
+
+# Runtime uploads and logs
+uploads/
+*.log
+
+# Secrets
+.env
+.env.*
+
+# Git, IDE and OS files
+.git/
+.gitignore
+.idea/
+.DS_Store
+.freebuff/
+.cloud-attachments/
